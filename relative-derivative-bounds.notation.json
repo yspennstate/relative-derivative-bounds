@@ -1,0 +1,454 @@
+{
+  "labels": {
+    "def:angular": [
+      "3.1",
+      "4",
+      "section*.17"
+    ],
+    "def:angularDZ": [
+      "3.2",
+      "4",
+      "section*.21"
+    ],
+    "def:angularM": [
+      "3.1",
+      "6",
+      "section*.26"
+    ],
+    "def:angularcdf": [
+      "3.1",
+      "4",
+      "section*.18"
+    ],
+    "def:angularlog": [
+      "3.2",
+      "4",
+      "section*.20"
+    ],
+    "def:angulart": [
+      "3.1",
+      "6",
+      "section*.25"
+    ],
+    "def:angularx": [
+      "3.1",
+      "6",
+      "section*.27"
+    ],
+    "def:branches": [
+      "3.1",
+      "4",
+      "section*.19"
+    ],
+    "def:coeffnorm": [
+      "3",
+      "5",
+      "section*.23"
+    ],
+    "def:constant": [
+      "1",
+      "2",
+      "section*.9"
+    ],
+    "def:costs": [
+      "1.1",
+      "2",
+      "section*.3"
+    ],
+    "def:covariance": [
+      "2",
+      "4",
+      "section*.15"
+    ],
+    "def:derivativeM": [
+      "5.3",
+      "10",
+      "section*.36"
+    ],
+    "def:derivatives": [
+      "1.2",
+      "2",
+      "section*.8"
+    ],
+    "def:inputs": [
+      "1.1",
+      "2",
+      "section*.4"
+    ],
+    "def:integrands": [
+      "4.1",
+      "7",
+      "section*.30"
+    ],
+    "def:law": [
+      "1.1",
+      "2",
+      "section*.1"
+    ],
+    "def:level": [
+      "1.1",
+      "2",
+      "section*.5"
+    ],
+    "def:levels": [
+      "4.1",
+      "7",
+      "section*.29"
+    ],
+    "def:polynomial": [
+      "3",
+      "5",
+      "section*.22"
+    ],
+    "def:radial": [
+      "2.1",
+      "3",
+      "section*.10"
+    ],
+    "def:radialM": [
+      "2",
+      "3",
+      "section*.13"
+    ],
+    "def:radialcdf": [
+      "5.2",
+      "9",
+      "section*.34"
+    ],
+    "def:radialdistance": [
+      "2",
+      "3",
+      "section*.12"
+    ],
+    "def:radialroots": [
+      "2.1",
+      "3",
+      "section*.11"
+    ],
+    "def:ratecopy": [
+      "2",
+      "4",
+      "section*.16"
+    ],
+    "def:rates": [
+      "2",
+      "3",
+      "section*.14"
+    ],
+    "def:reciprocal": [
+      "5.3",
+      "10",
+      "section*.37"
+    ],
+    "def:scaledscore": [
+      "4.2",
+      "7",
+      "section*.32"
+    ],
+    "def:scales": [
+      "1.2",
+      "2",
+      "section*.7"
+    ],
+    "def:score": [
+      "4.2",
+      "7",
+      "section*.31"
+    ],
+    "def:simplex": [
+      "4.1",
+      "7",
+      "section*.28"
+    ],
+    "def:slopes": [
+      "1.2",
+      "2",
+      "section*.6"
+    ],
+    "def:tailt": [
+      "5.2",
+      "9",
+      "section*.35"
+    ],
+    "def:tilt": [
+      "1.1",
+      "2",
+      "section*.2"
+    ],
+    "def:transition": [
+      "3.4",
+      "5",
+      "section*.24"
+    ],
+    "def:volume": [
+      "5.1",
+      "8",
+      "section*.33"
+    ],
+    "sec:angular": [
+      "3",
+      "4",
+      "section.3"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:proof": [
+      "5",
+      "8",
+      "section.5"
+    ],
+    "sec:radial": [
+      "2",
+      "3",
+      "section.2"
+    ],
+    "sec:simplex": [
+      "4",
+      "7",
+      "section.4"
+    ]
+  },
+  "pdf": "2f3af9d57947f60b40e232142e24f19e2c6fcd746a608e670bdd50f7aafb3101",
+  "review": {
+    "items": {
+      "70:A^{(n)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 19
+      },
+      "70:A_\\pm": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 19
+      },
+      "70:B'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 10
+      },
+      "70:B^{(n)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 10
+      },
+      "70:C'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 3
+      },
+      "70:D'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 21
+      },
+      "70:D_u^n": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 7
+      },
+      "70:F'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 5
+      },
+      "70:F^{1/5}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 5
+      },
+      "70:F^{1/s}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 5
+      },
+      "70:G'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 18
+      },
+      "70:H'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 3
+      },
+      "70:K^n": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 9
+      },
+      "70:L'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 20
+      },
+      "70:M^n": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 36
+      },
+      "70:O": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:O_n": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:P_{n+1}": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 22
+      },
+      "70:V'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 6
+      },
+      "70:V^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 6
+      },
+      "70:W^{(n)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 37
+      },
+      "70:X": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\Lambda'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 24
+      },
+      "70:\\mathbbR": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mathbbR^5": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\mu^n": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 14
+      },
+      "70:\\pi": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\pi^2": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:\\theta": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\xi_1": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\xi_1^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\xi_2": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\xi_2^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e": {
+        "reason": "Standard set, operator or typographic macro (real line, lattice, indicator, Landau symbol)",
+        "row": 0
+      },
+      "70:e^6": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-2C(Y)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 3
+      },
+      "70:e^{-2H(T)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 3
+      },
+      "70:e^{-2u}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 5
+      },
+      "70:e^{-2z}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 12
+      },
+      "70:e^{-3\\Lambda(u)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 24
+      },
+      "70:e^{-3\\Lambda(v)}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 24
+      },
+      "70:e^{-3t}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 35
+      },
+      "70:e^{-6}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-\\muw}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 14
+      },
+      "70:e^{-mw/r}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-w/r}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{-x/2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:e^{2u}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 5
+      },
+      "70:f": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:h": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:m": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:q'": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 20
+      },
+      "70:target-row-8@def:derivatives": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 8
+      },
+      "70:u^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 5
+      },
+      "70:u^n": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 5
+      },
+      "70:v^n": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 17
+      },
+      "70:x^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:z^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 12
+      }
+    },
+    "source": "f26f47e6612d7041e99511d94632d51b2eb4a8a1c1ae95d84f51022219177194"
+  },
+  "source": "f26f47e6612d7041e99511d94632d51b2eb4a8a1c1ae95d84f51022219177194",
+  "version": "1.0"
+}

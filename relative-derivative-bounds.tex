@@ -1,0 +1,950 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,longtable,booktabs,graphicx}
+\usepackage{array}
+\usepackage[hidelinks,pdflinkmargin=0pt]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Uniform relative derivative bounds]{Uniform relative derivative bounds for a convolution with an angular tilt}
+
+\author{Yitzchak Shmalo}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\begin{document}
+\begin{abstract}
+Let $T$ be uniform on $(0,1)$, let $Y$ have density
+$2\sin^2 y/\pi$ on $(0,\pi)$, and let $E$ be exponential of
+rate two, independently. We consider the distribution function
+$F$ of the sum of $E$, a weighted logarithmic cost of $T$ and
+the cost $aY-\log\sin Y$ translated to have minimum zero.
+Write $V=F'$, $Q=V/F-V'/V$ and $p=VQ$. We prove that
+$uQ(u)\ge e^{-6}/20$ for every positive level, uniformly in
+the two positive radial weights summing to one and in the
+real tilt $a$. For every $n\ge1$ the relative derivatives
+of $V$ and $p$ are bounded by
+$n!K^nQ(1+1/u)^{n-1}$ and $n!K^n(1+1/u)^n$,
+respectively, with an absolute $K$. The factor $Q$ in the
+first bound is relevant even at arbitrarily large levels.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+For a distribution function $F$ with positive smooth density
+$V$, the reverse hazard is $V/F$. Its negative logarithmic
+derivative is
+\[
+ -\left(\log\frac VF\right)'
+ =\frac VF-\frac{V'}V.
+\]
+Concavity of $\log F$ makes this expression nonnegative.
+D\"umbgen, Kolesnyk and Wilke \cite[Theorem 1]{DKW}
+give a characterization of bi-log-concavity in terms of
+the hazard and reverse hazard. Laha, Miao and Wellner
+\cite[Theorem 3]{LMW} give the corresponding characterization
+for powers of the distribution and survival functions.
+
+We consider a family for which a one-sided power concavity
+holds. It bounds the negative logarithmic derivative of the
+reverse hazard from below by a multiple of the reverse
+hazard itself. The latter can be very small in the upper
+tail. Our first question is whether a lower bound of order
+$1/u$ holds uniformly over the family. The second concerns
+the derivatives of the density at levels where its
+logarithmic derivative is small.
+
+\begin{definition}
+Let \phantomsection\label{def:law}$0<r<1$, $b=1-r$, \phantomsection\label{def:tilt}$a\in\mathbb R$, and let
+$y_0\in(0,\pi)$ satisfy $\cot y_0=a$. \phantomsection\label{def:costs}Put
+\begin{align*}
+ H(t)&=-r\log(t/r)-b\log((1-t)/b),\\
+ C(y)&=a(y-y_0)-\log\frac{\sin y}{\sin y_0}
+\end{align*}
+for $0<t<1$ and $0<y<\pi$. \phantomsection\label{def:inputs}Let $T,Y,E$ be independent,
+with $T$ uniform on $(0,1)$, $Y$ of density
+$2\sin^2y/\pi$ on $(0,\pi)$ and $E$ exponential of rate two.
+\phantomsection\label{def:level}For $u\ge0$ write
+\[
+ F(u)=\Pr\{H(T)+C(Y)+E\le u\}.
+\]
+\end{definition}
+
+Both costs are strictly convex, with minima zero at $r$ and
+$y_0$, respectively. Both tend to infinity at the endpoints
+of their intervals.
+
+\begin{definition}\phantomsection\label{def:slopes}
+On $u>0$ write
+\[
+ V=F',\qquad c=\frac VF,\qquad j=\frac{V'}V,
+ \qquad Q=c-j,
+\]
+\phantomsection\label{def:scales}and put
+\[
+ p=VQ=\frac{V^2}{F}-V'=-Fc',
+ \qquad D_u=1+u^{-1}.
+\]
+\phantomsection\label{def:derivatives}A superscript $(n)$ denotes an ordinary derivative of order
+$n$ in the argument of the function.
+\end{definition}
+
+\begin{theorem}\label{thm:main}
+The function $F$ of Definition~\ref{def:law} is smooth on
+$(0,\infty)$, and $V$ and $p$ are strictly positive there.
+There is an absolute constant $K\ge1$ such that for every
+choice of the parameters in Definition~\ref{def:law},
+every $u>0$ and every integer $n\ge1$,
+\begin{align}
+ \frac{e^{-6}}{20u}&\le Q(u)\le K D_u,
+ \label{eq:Q}\\
+ \frac{|V^{(n)}(u)|}{V(u)}
+ &\le n!K^n Q(u)D_u^{n-1},
+ \label{eq:V}\\
+ \frac{|p^{(n)}(u)|}{p(u)}
+ &\le n!K^nD_u^n.
+ \label{eq:p}
+\end{align}
+\end{theorem}
+
+The constants are uniform when the tilt and the level tend
+to infinity together, and when one radial weight tends to
+zero. Section~\ref{sec:examples} gives levels tending to
+infinity on which $Q$ tends to zero. On those levels
+\eqref{eq:V} improves upon an estimate using $D_u^n$ alone.
+
+The proof has two parts. We first differentiate a density
+integral on a fixed triangle, keeping one factor whose
+average can be expressed in terms of $j$. We then bound
+$uQ$ from below by using the angular distribution up to a
+moving level and its logarithmic derivative beyond that level.
+
+\leavevmode\phantomsection\label{def:constant}Throughout the proof $K$ denotes a positive absolute constant
+which may increase from one inequality to the next. All
+bounds of the form $n!K^n$ hold with a constant independent
+of $n$.
+
+\section{The radial density}\label{sec:radial}
+
+\begin{definition}\phantomsection\label{def:radial}
+Write $B(w)$ for the density of $H(T)$ at $w>0$.
+\phantomsection\label{def:radialroots}Let $t_-(w)<r<t_+(w)$ be the two solutions of $H(t)=w$.
+\end{definition}
+
+\begin{lemma}\label{lem:radial}
+For $w>0$ and $n\ge1$,
+\[
+ -\frac{B'(w)}{B(w)}\ge1,\qquad
+ \frac{|B^{(n)}(w)|}{B(w)}
+ \le n!K^n(1+w^{-1})^n.
+\]
+\end{lemma}
+
+\begin{proof}
+By replacing $T$ by $1-T$ we may take $r\ge1/2$.
+Since
+\[
+ H'(t)=\frac{t-r}{t(1-t)},
+\]
+the contribution of a root $t$ is $t(1-t)/z$, where
+\phantomsection\label{def:radialdistance}$z=|t-r|$. We first show that for $0<w\le1$,
+\begin{equation}\label{eq:radsize}
+ K^{-1}(1+\sqrt{b/w})\le B(w)
+ \le K(1+\sqrt{b/w}).
+\end{equation}
+
+If $z\ge b/2$, the contribution is at most $1+b/z\le3$.
+If $z<b/2$, the interval between $t$ and $r$ has
+every point at least $1/4$ and at most $1-b/2$.
+Integrating $|H'|$ gives $w\le4z^2/b$, whence
+$b/z\le2\sqrt{b/w}$. This proves the upper bound.
+
+For the lower bound take $t=t_-=r-z$. We have
+\[
+ r\log(r/t)\le1-b\log b,
+\]
+so $t$ is bounded below by a positive absolute constant.
+Also
+\[
+ w=\int_0^z\frac{s\,ds}{(r-s)(b+s)}
+ \ge\frac{z^2}{2(b+z)}.
+\]
+It follows that $z\le2w+\sqrt{2bw}$. The contribution
+$t(1+b/z)$ is bounded below by a positive constant and,
+when $w\le b$, by a positive constant times $\sqrt{b/w}$.
+This proves \eqref{eq:radsize}.
+
+\leavevmode\phantomsection\label{def:radialM}Put $M=r^rb^b$. The left root is the solution near zero of
+\[
+ t=M^{1/r}e^{-w/r}(1-t)^{-b/r}.
+\]
+By Lagrange inversion \cite[Theorem 2.1.1]{Gessel},
+\begin{equation}\label{eq:inverse}
+ t_-=\sum_{m\ge1}\frac{M^{m/r}}{m}
+ e^{-mw/r}[x^{m-1}](1-x)^{-mb/r}.
+\end{equation}
+All coefficients are positive. Evaluation of the power
+series in $x$ at $r$ bounds the extracted coefficient by
+$r^{1-m}b^{-mb/r}$. Thus the coefficient of $e^{-mw/r}$
+in \eqref{eq:inverse} is at most $r/m$.
+The series and every differentiated series converge locally
+uniformly for $w>0$. The inverse defined by the left root is
+real analytic there, so agreement near infinity proves
+\eqref{eq:inverse} throughout the interval.
+
+Reflection gives the expansion of $1-t_+$ with $r,b$
+interchanged. Differentiating and adding the two positive
+density contributions gives\phantomsection\label{def:rates}
+\[
+ B(w)=\sum_\mu k_\mu e^{-\mu w},\qquad k_\mu>0,
+\]
+where the rates belong to
+$\{m/r,m/b:m\ge1\}$. Coincident rates are combined.
+In particular every rate is at least one.
+
+The inequality $x^ne^{-x/2}\le2^nn!$ gives
+\[
+ |B^{(n)}(w)|\le 2^nn!w^{-n}B(w/2).
+\]
+For $0<w\le1$ the ratio $B(w/2)/B(w)$ is bounded by
+\eqref{eq:radsize}. \phantomsection\label{def:covariance}For $w\ge1$ consider the probability
+weights $k_\mu e^{-\mu w}/B(w)$. The normalized moment
+of $\mu^n$ has derivative
+\[
+ -\operatorname{Cov}_w(\mu^n,\mu)\le0.
+\]
+\phantomsection\label{def:ratecopy}Indeed twice this covariance is the expectation of
+$(\mu^n-\widetilde\mu^n)(\mu-\widetilde\mu)$ for independent
+copies. The normalized moment at $w=1$ consequently bounds the normalized
+moment for all $w\ge1$. The normalized first moment is at
+least one. These observations prove both assertions.
+\end{proof}
+
+\section{The angular density}\label{sec:angular}
+
+Reflection about $\pi/2$ replaces $a$ by $-a$ without
+changing the law in Definition~\ref{def:law}. We henceforth
+take $a\ge0$, so $y_0\le\pi/2$.
+
+\begin{definition}\phantomsection\label{def:angular}
+For $v>0$ let $y_-(v)<y_0<y_+(v)$ be the inverse roots of
+$C(y)=v$. \phantomsection\label{def:angularcdf}The distribution function of $C(Y)$ is
+\[
+ G(v)=\frac2\pi\int_{y_-(v)}^{y_+(v)}\sin^2 t\,dt.
+\]
+\phantomsection\label{def:branches}On either branch, with $y=y_\pm(v)$, write
+\[
+ A_\pm(v)=\frac{2\sin^2 y}{\pi|a-\cot y|}.
+\]
+We suppress the sign when a formula holds on each branch.
+In particular $G'=A_-+A_+$.
+\end{definition}
+
+\begin{definition}\phantomsection\label{def:angularlog}
+On a fixed angular branch put
+\[
+ L=\log A,\qquad \phi=y-y_0,\qquad
+ q=\frac{\cot y}{a-\cot y},
+\]
+\phantomsection\label{def:angularDZ}
+\[
+ D=\frac{\csc^2y}{(a-\cot y)^2}
+   =\frac{\sin^2y_0}{\sin^2\phi},\qquad
+ Z=1+v|q|+vD.
+\]
+Here $D$ is an angular quantity, distinct from $D_u$.
+\end{definition}
+
+\begin{lemma}\label{lem:angular}
+On either branch
+\[
+ vq\le1,\qquad Z\le K(1+v).
+\]
+For every $n\ge1$,
+\begin{equation}\label{eq:angder}
+ v^n\frac{|A^{(n)}|}{A}
+ \le n!K^n Z(1+v)^{n-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiation with respect to $v$, using
+$C'(y)=a-\cot y$, gives
+\begin{align}
+ L'&=2q-D,\nonumber\\
+ q'&=-(1+q)D,\qquad D'=-2D(q+D).
+ \label{eq:angularode}
+\end{align}
+We have $|q|\le\sqrt D$. The only case with $q>0$ is
+$y_0<y<\pi/2$. Convexity then gives
+\[
+ vq\le\phi\cot y\le y\cot y\le1.
+\]
+
+If $D\le4$, then $vD\le4v$. If $D>4$,
+$|\sin\phi|<\sin y_0/2$ and $|\phi|<\pi/2$.
+For the latter assertion, a positive displacement at least
+$\pi/2$ and less than $\pi-y_0$ would have sine at least
+$\sin y_0$. The negative displacement is smaller than $y_0$
+in absolute value. Consequently
+\[
+ \sin y\ge\frac{\sqrt3-1}{2}\sin y_0.
+\]
+Since
+\[
+ v\le|\phi|\,|C'(y)|
+   =\frac{|\phi|\,|\sin\phi|}{\sin y_0\sin y},
+\]
+we obtain $vD\le K$ in this case. The bound for $Z$ follows
+from $|q|\le\sqrt D\le1+D$.
+
+\leavevmode\phantomsection\label{def:polynomial}Let $P_n=A^{(n)}/A$, interpreted as a polynomial in $q,D$.
+Starting with $P_1=2q-D$, the recurrence is
+\[
+ P_{n+1}=-(1+q)D\,\partial_qP_n
+ -2D(q+D)\partial_DP_n+(2q-D)P_n.
+\]
+Every $P_n$ has degree at most $n$ and no constant term.
+\phantomsection\label{def:coeffnorm}For a polynomial $P$ let $\|P\|_1$ denote the sum of the
+absolute values of its coefficients. On a monomial of degree
+at most $n$ the two differentiation terms together contribute
+at most $4n$ times its coefficient in absolute value to this
+norm. Thus
+\[
+ \|P_{n+1}\|_1\le(4n+3)\|P_n\|_1,
+ \qquad \|P_n\|_1\le7^nn!.
+\]
+In a monomial of degree $k\ge1$ multiplied by $v^n$,
+retain one of $v|q|,vD$ and bound it by $Z$.
+The other $k-1$ scaled factors and the remaining $n-k$
+factors $v$ are at most $K(1+v)$ each. Summing the
+monomials proves \eqref{eq:angder}.
+\end{proof}
+
+\subsection{The equator and the angular distribution}
+
+\begin{definition}\phantomsection\label{def:transition}
+Write $v_0=C(\pi/2)$ and
+\[
+ \Lambda(v)=
+ \begin{cases}
+  0,&0\le v\le v_0,\\
+  -\log\sin y_+(v),&v>v_0.
+ \end{cases}
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:cumulative}
+The function $\Lambda$ is nondecreasing and
+$1$-Lipschitz. For every $v>0$,
+\begin{equation}\label{eq:cumulative}
+ \frac{vG'(v)}{G(v)}\ge\frac14e^{-3\Lambda(v)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:angulart}For $v>v_0$ put $t=-\cot y_+(v)>0$. Then
+\[
+ \Lambda'(v)=\frac{t}{a+t}.
+\]
+This lies in $[0,1]$ and is nondecreasing. Continuity at
+$v_0$ gives the assertions about $\Lambda$.
+
+For equal admissible displacements $h\ge0$ one has
+\[
+ \sin(y_0+h)-\sin(y_0-h)=2\cos y_0\sin h\ge0.
+\]
+Since $C''(y)=\csc^2y$, integration twice from the minimum
+gives $C(y_0-h)\ge C(y_0+h)$. Hence
+$y_0-y_-\le y_+-y_0$.
+
+\leavevmode\phantomsection\label{def:angularM}Put $y=y_+(v)$, $\phi=y-y_0$ and
+$M=\max_{[y_-,y_+]}\sin t$. We obtain
+\[
+ G(v)\le\frac4\pi\phi M^2.
+\]
+For $0\le s\le1$, concavity of sine on $[0,\pi]$ gives
+\begin{align*}
+ \frac{C'(y_0+s\phi)}{C'(y)}
+ &=\frac{\sin(s\phi)}{\sin\phi}
+   \frac{\sin y}{\sin(y_0+s\phi)}\\
+ &\ge s\frac{\sin y}{M}.
+\end{align*}
+Integration in $s$ yields
+$v/C'(y)\ge\phi\sin y/(2M)$. Keeping the right branch of
+$G'$ alone now gives
+\[
+ \frac{vG'(v)}{G(v)}
+ \ge\frac14\left(\frac{\sin y}{M}\right)^3.
+\]
+Here $M=\sin y$ up to the equator and $M=1$ thereafter.
+This proves \eqref{eq:cumulative}.
+\end{proof}
+
+\begin{lemma}\label{lem:transition}
+On the left branch $L'\le-2$. On the right branch,
+\[
+ vL'\le
+ \begin{cases}
+ v_0-v,&0<v<v_0,\\
+ -2\Lambda(v),&v\ge v_0,\ v>0.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+On the left branch $q\le-1$, which proves the first
+assertion by \eqref{eq:angularode}. Beyond the equator on
+the right branch, $\Lambda'=-q$. Its monotonicity and
+$\Lambda(0)=0$ give $\Lambda(v)\le-vq$. The assertion
+follows from $L'=2q-D$, also at the equator when $v_0>0$.
+
+It remains to consider $y_0<y<\pi/2$. \phantomsection\label{def:angularx}Write
+$x=\cot y$, $k=a-x$ and $\delta=\pi/2-y$. We have $k>0$.
+Completing a square gives
+\[
+ L'=\frac{2x}{k}-\frac{1+x^2}{k^2}
+ \le\frac{x^2}{1+x^2}=\cos^2y.
+\]
+Convexity of $C$ gives $v\le\phi k$ and $v_0-v\ge\delta k$.
+Moreover,
+\[
+ \phi\cos^2y\le\phi\delta^2\le\delta,
+\]
+since $\phi\delta\le(\pi/2-\delta)\delta\le\pi^2/16<1$.
+It follows that $vL'\le\delta k\le v_0-v$.
+\end{proof}
+
+\section{Differentiation of the convolution}\label{sec:simplex}
+
+\begin{definition}\phantomsection\label{def:simplex}
+Let
+\[
+ \mathcal S=\{(s,d):s>0,\ d>0,\ s+d<1\}.
+\]
+\phantomsection\label{def:levels}For $(s,d)\in\mathcal S$ put
+\[
+ v=us,\qquad w=ud,\qquad z=u(1-s-d),
+\]
+\phantomsection\label{def:integrands}and on either angular branch put
+\[
+ I_\pm(u,s,d)=2u^2A_\pm(v)B(w)e^{-2z}.
+\]
+We use $I$ with the branch understood.
+\end{definition}
+
+Independence and the change of variables in the density
+convolution give
+\begin{equation}\label{eq:convolution}
+ V(u)=\sum_{\pm}\int_{\mathcal S} I_\pm(u,s,d)\,ds\,dd.
+\end{equation}
+The right hand side is strictly positive. The integrable
+bounds in the following proof show in particular that this
+density is continuous on the positive axis.
+
+\begin{definition}\phantomsection\label{def:score}
+Write $\mathbb E_u$ for expectation on the two copies of
+$\mathcal S$ with density $I_\pm/V(u)$. \phantomsection\label{def:scaledscore}Define
+\begin{align*}
+ S&=\frac{u\partial_uI}{I}\\
+  &=2+2vq-vD+w\frac{B'(w)}{B(w)}-2z .
+\end{align*}
+\end{definition}
+
+The identity giving a logarithmic derivative of an integral
+as an average of logarithmic derivatives is also used in
+the conditional score calculation of Louis
+\cite[Section 3.1]{Louis}. We need a bound for every
+ordinary derivative of the integral.
+
+\begin{lemma}\label{lem:simplex}
+The density $V$ is smooth on $(0,\infty)$, and
+\begin{align}
+ uj&=\mathbb E_u S,\label{eq:score}\\
+ 1&\le5-S\le K(1+u),\label{eq:scorebound}\\
+ u^n\frac{|V^{(n)}|}{V}
+ &\le n!K^n(1+u)^{n-1}(5-uj)
+ \quad(n\ge1).\label{eq:retain}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The useful decomposition is
+\begin{equation}\label{eq:decomp}
+ 5-S=1+2(1-vq)+vD-w\frac{B'}B+2z.
+\end{equation}
+By Lemmas~\ref{lem:radial} and~\ref{lem:angular} every
+term on the right is nonnegative, and $-wB'/B\ge w$.
+If $vq<0$, the term $2(1-vq)$ controls $v|q|$.
+Otherwise $v|q|\le1$. Hence
+\[
+ Z+w+z\le K(5-S).
+\]
+The upper estimates in the same lemmas give
+$5-S\le K(1+u)$.
+
+Consider the four factors $u^2,A(v),B(w),e^{-2z}$ of $I$.
+For a factor $f$ and $k\ge1$ write its scaled derivative
+as $u^k|\partial_u^k f|/f$. The respective bounds are
+\[
+ k!K^k(1+u)^{k-1}
+ \begin{cases}
+ 1&\text{for }u^2,\\
+ Z&\text{for }A(v),\\
+ 1+w&\text{for }B(w),\\
+ 1+z&\text{for }e^{-2z}.
+ \end{cases}
+\]
+The first and last follow by direct differentiation.
+The other two are Lemmas~\ref{lem:angular}
+and~\ref{lem:radial}.
+
+In each term of the product rule with $n\ge1$ choose one
+factor which is differentiated. Retain its last displayed
+multiplier and bound it by $K(5-S)$. For all other
+differentiated factors the multiplier is at most $K(1+u)$.
+The multinomial coefficient multiplied by the factorials
+of the four orders is $n!$. There are at most $4^n$ choices
+of the four orders. Increasing $K$, we have proved
+\begin{equation}\label{eq:integrand}
+ u^n|\partial_u^n I|
+ \le n!K^n I(1+u)^{n-1}(5-S).
+\end{equation}
+
+For fixed $r,a$ the two minima are nondegenerate. Taylor's
+formula at each minimum and the inverse function formula
+give $A_\pm(v)=O(v^{-1/2})$ and $B(w)=O(w^{-1/2})$ at
+zero. Away from zero these functions are smooth. On every
+compact interval of positive $u$, the integrand and each
+fixed derivative are consequently bounded by a constant
+times $(sd)^{-1/2}$, by \eqref{eq:scorebound} and
+\eqref{eq:integrand}. This is integrable on $\mathcal S$.
+The constant in this domination may depend on the fixed
+parameters.
+
+Differentiation under \eqref{eq:convolution} gives
+\eqref{eq:score}. Integration of \eqref{eq:integrand}
+gives \eqref{eq:retain}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{Power concavity}
+
+\begin{definition}\phantomsection\label{def:volume}
+For $u\ge0$ let $K_u$ be the subset of $\mathbb R^5$
+with coordinates $(t,y,x,\xi_1,\xi_2)$ satisfying
+\[
+ 0<t<1,\quad 0<y<\pi,\quad 0<x\le1,
+\]
+\[
+ \xi_1^2+\xi_2^2\le\sin^2y,\qquad
+ H(t)+C(y)-\tfrac12\log x\le u.
+\]
+Write $|K_u|$ for its five-dimensional volume.
+\end{definition}
+
+\begin{lemma}\label{lem:volume}
+The function $F^{1/5}$ is concave on $[0,\infty)$.
+In particular,
+\begin{equation}\label{eq:power}
+ uc\le5,\qquad j\le\tfrac45c,\qquad c\le5Q.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $X$ is uniform on $(0,1)$ then $-\tfrac12\log X$
+is exponential of rate two. Integration over the disk
+fibres of area $\pi\sin^2y$ gives
+\[
+ F(u)=\frac{2}{\pi^2}|K_u|.
+\]
+The disk constraint is convex by the triangle inequality
+and concavity of sine on $[0,\pi]$. The three terms of the
+cost are convex. The cost bounds keep $t,y,x$ away from
+the excluded endpoints at every finite level. Thus $K_u$
+is compact and convex, and for $0\le\theta\le1$,
+\[
+ (1-\theta)K_u+\theta K_v
+ \subseteq K_{(1-\theta)u+\theta v}.
+\]
+The Brunn--Minkowski inequality in dimension five
+\cite[equation (1)]{Klain} proves the concavity assertion.
+
+Since $F(0)=0$, the tangent inequality gives
+$u(F^{1/5})'\le F^{1/5}$, or $uc\le5$.
+The inequality $(F^{1/5})''\le0$ gives
+$F''\le4(F')^2/(5F)$. Dividing by $V>0$ proves the
+remaining assertions.
+\end{proof}
+
+Only the distribution function enters this argument.
+No power concavity of the survival function is assumed.
+
+\subsection{A lower bound across the equator}
+
+\begin{lemma}\label{lem:lower}
+For every $u>0$,
+\begin{equation}\label{eq:lower}
+ uQ(u)\ge e^{-6}/20.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:radialcdf}Let $R$ denote the distribution function of $H(T)+E$.
+The distribution and density convolutions give
+\begin{align*}
+ F(u)&=\int_0^u G(u-t)\,dR(t),\\
+ V(u)&=\int_0^u G'(u-t)\,dR(t).
+\end{align*}
+Here $G(0)=0$ and the density convolution is the one in
+\eqref{eq:convolution}. By Lemma~\ref{lem:cumulative},
+\begin{align}
+ uV(u)&\ge\int_0^u(u-t)G'(u-t)\,dR(t)
+ \nonumber\\
+ &\ge \tfrac14 e^{-3\Lambda(u)}F(u).
+ \label{eq:uc}
+\end{align}
+For $\Lambda(u)\le2$, the bound $Q\ge c/5$ now proves
+\eqref{eq:lower}.
+
+Suppose $\Lambda(u)>2$, so $u>v_0$. We claim that on both
+copies of the triangle,
+\begin{equation}\label{eq:tail}
+ S\le2-\Lambda(u).
+\end{equation}
+Indeed $wB'/B-2z\le-(u-v)$. On the left branch,
+Lemma~\ref{lem:transition} gives
+\[
+ S\le2-2v-(u-v)\le2-u.
+\]
+On the right branch with $v<v_0$ it gives
+\[
+ S\le2+v_0-v-(u-v)=2-(u-v_0).
+\]
+Both bounds imply \eqref{eq:tail} since
+$\Lambda(u)\le u-v_0$. On the right branch with
+$v\ge v_0$, we obtain
+\[
+ S\le2-2\Lambda(v)-(u-v)\le2-\Lambda(u)
+\]
+by the Lipschitz bound of Lemma~\ref{lem:cumulative}.
+
+\leavevmode\phantomsection\label{def:tailt}Put $t=\Lambda(u)$. Averaging \eqref{eq:tail} and using
+\eqref{eq:uc} yields
+\[
+ uQ=uc-uj\ge t-2+\tfrac14e^{-3t}.
+\]
+The right hand side is increasing for $t\ge2$ and equals
+$e^{-6}/4$ at $t=2$. This proves \eqref{eq:lower} in the
+second case as well.
+\end{proof}
+
+\subsection{The derivative estimates}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:simplex}, $V$ is smooth and positive. Lemma~\ref{lem:lower} gives
+positivity of $Q$ and $p$. The upper bound on $5-S$ gives
+$|uj|\le K(1+u)$, and $uc\le5$. This proves
+\eqref{eq:Q}.
+
+Moreover,
+\[
+ 5-uj=5-uc+uQ\le5+uQ
+ \le(1+100e^6)uQ.
+\]
+Inserting this in \eqref{eq:retain} proves \eqref{eq:V}
+after increasing $K$.
+
+We give details of the constants in the last estimate.
+\phantomsection\label{def:derivativeM}For some absolute $M\ge1$, the bounds just proved yield
+\begin{align*}
+ |V^{(n)}|&\le n!M^n V D_u^n,\\
+ |F^{(n)}|&\le n!M^n F D_u^n
+ \qquad(n\ge1).
+\end{align*}
+For the second inequality use $F^{(n)}=V^{(n-1)}$ and
+$c\le5/u$, including $n=1$.
+
+\leavevmode\phantomsection\label{def:reciprocal}Put $W=1/F$. We claim that for all $n\ge0$,
+\[
+ |W^{(n)}|\le n!(2M)^n W D_u^n.
+\]
+For $n=0$ this is equality. Differentiating $FW=1$ and
+using the induction hypothesis gives, for $n\ge1$,
+\begin{align*}
+ \frac{|W^{(n)}|}{n!W D_u^n}
+ &\le\sum_{k=1}^n M^k(2M)^{n-k}\\
+ &\le(2M)^n.
+\end{align*}
+
+The product rule on $V^2W$ now gives
+\[
+ |(V^2W)^{(n)}|
+ \le n!K^n\frac{V^2}{F}D_u^n
+ \le 5n!K^n VQ D_u^n.
+\]
+For the first inequality one uses the three derivative
+orders as in the proof of Lemma~\ref{lem:simplex}.
+The second uses $c\le5Q$.
+
+Finally \eqref{eq:V} with order $n+1$ gives
+\[
+ |V^{(n+1)}|
+ \le(n+1)!K^{n+1}VQD_u^n.
+\]
+For $n\ge1$ the extra factor $(n+1)K$ is absorbed by
+increasing the base of the exponential, since $n+1\le2^n$.
+Subtracting the two derivative expressions in
+$p=V^2W-V'$ and dividing by $p=VQ$ proves \eqref{eq:p}.
+\end{proof}
+
+\section{Examples and the scale of the estimates}
+\label{sec:examples}
+
+\begin{example}[Equal weights and zero tilt]
+\label{ex:symmetric}
+Let $r=b=1/2$ and $a=0$. Then
+\[
+ e^{-2H(T)}=4T(1-T),\qquad
+ e^{-2C(Y)}=\sin^2Y.
+\]
+By a change of variables these independent random variables
+have respective densities
+\[
+ \frac1{2\sqrt{1-x}},\qquad
+ \frac{2\sqrt{x}}{\pi\sqrt{1-x}},
+ \qquad 0<x<1.
+\]
+Their product has density
+\[
+ \frac1\pi\int_x^1
+ \frac{dt}{\sqrt{1-t}\sqrt{t-x}}=1.
+\]
+The last integral is evaluated by
+$t=x+(1-x)\sin^2\theta$. Thus $H(T)+C(Y)$ is exponential
+of rate two. Adding $E$ gives
+\begin{align*}
+ F(u)&=1-(1+2u)e^{-2u},\\
+ V(u)&=4ue^{-2u},\\
+ Q(u)&=\frac{4u}{e^{2u}-1-2u}+2-\frac1u.
+\end{align*}
+In this case
+\[
+ \frac{V^{(n)}}V=(-2)^n\left(1-\frac n{2u}\right).
+\]
+At $u=1/2$ the first derivative of $V$ vanishes, while
+$Q=2/(e-2)$ and $p=4/(e(e-2))$.
+Also $uQ(u)\to1$ as $u\downarrow0$.
+\end{example}
+
+\begin{example}[A positive angular derivative]
+\label{ex:angular}
+Take $a=3$, $y_0=\arctan(1/3)$ and $y=\pi/4$ on the
+right branch. The level is
+\[
+ v=3\arctan(1/2)-\tfrac12\log5.
+\]
+Here $q=D=1/2$. Equation~\eqref{eq:angularode} gives
+\[
+ L'=\tfrac12,\qquad q'=-\tfrac34,\qquad D'=-1.
+\]
+Consequently $A'/A=1/2$ and $A''/A=-1/4$.
+The proof of Theorem~\ref{thm:main} allows an increasing
+angular density on part of a branch.
+\end{example}
+
+\begin{proposition}\label{prop:scale}
+For every $r\in(0,1)$ and every $a>0$ there is a level
+$u\in[v_0/2,v_0]$ such that
+\[
+ uQ(u)\le\frac{\log40}{\log2}.
+\]
+In particular there are levels tending to infinity along
+which $Q$ tends to zero. The order $1/u$ in the lower bound
+of \eqref{eq:Q} cannot be increased uniformly at infinity.
+\end{proposition}
+
+\begin{proof}
+For $0<u\le v_0$, equations \eqref{eq:uc} and
+\eqref{eq:power} give
+\[
+ \frac14\le uc(u)\le5.
+\]
+Since $Q=-(\log c)'$, we obtain
+\begin{align*}
+ \int_{v_0/2}^{v_0}Q(u)\,du
+ &=\log\frac{c(v_0/2)}{c(v_0)}\\
+ &\le\log40.
+\end{align*}
+The integral is that of $uQ(u)$ with respect to $du/u$,
+a measure of mass $\log2$ on this interval. Continuity
+proves the asserted bound at some level.
+
+Finally
+\[
+ v_0=a\arctan a-\tfrac12\log(1+a^2)
+\]
+tends to infinity with $a$. Taking the levels just obtained
+proves the remaining assertions.
+\end{proof}
+
+Thus for each fixed $n\ge1$, along the levels of
+Proposition~\ref{prop:scale} with $a\to\infty$,
+\eqref{eq:V} implies $|V^{(n)}|/V=O_n(1/u)$.
+The estimate obtained by replacing $Q$ by the upper bound
+in \eqref{eq:Q} would give only $O_n(1)$ there.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \emph{The power in the concavity.} Lemma~\ref{lem:volume} gives
+concavity of $F^{1/5}$, where $5$ is the dimension of the convex body
+$K_u$. In Example~\ref{ex:symmetric} one has $F(u)\sim2u^2$ at zero, so
+$F^{1/s}$ is not concave near zero for $s<2$. For which $s\in[2,5)$ is
+$F^{1/s}$ concave for every choice of $r$ and $a$? Concavity of
+$F^{1/s}$ would give $uc\le s$ and $c\le sQ$ in place of
+\eqref{eq:power}, but the Brunn--Minkowski argument does not reach
+below the dimension.
+
+\item \emph{The order of $uQ$ beyond the equator.} For $u\ge v_0$ and
+$\Lambda(u)>2$, Lemma~\ref{lem:lower} gives $uQ\ge\Lambda(u)-2$, and
+Theorem~\ref{thm:main} gives $uQ\le K(1+u)$. Proposition~\ref{prop:scale}
+shows that $uQ$ is bounded at some level below $v_0$. Is $uQ$
+comparable to $1+\Lambda(u)$ for all $u\ge v_0$? The proof of
+Lemma~\ref{lem:lower} bounds $S$ pointwise by $2-\Lambda(u)$ on both
+branches and does not use the average of the angular weight.
+
+\item \emph{The survival function.} The theorem concerns the reverse
+hazard $V/F$. Do the analogous bounds hold for the hazard $V/(1-F)$ and
+its logarithmic derivative, uniformly in $r$ and $a$? The proof uses
+$F(0)=0$ and the convex bodies $K_u$, which have no counterpart for
+the upper tail.
+
+\item \emph{Other angular laws.} Replace the disk in
+Definition~\ref{def:volume} by a ball of dimension $m$, so that $Y$ has
+density proportional to $\sin^my$ and $K_u$ has dimension $m+3$. The
+ordinary differential equations \eqref{eq:angularode} for $q$ and $D$
+then change. Does Theorem~\ref{thm:main} hold with a constant $K$ that
+is uniform in $m$, or only for each fixed $m$?
+\end{enumerate}
+
+\section*{Acknowledgments}
+This research forms part of the Math Brain program~\cite{MathBrainPaper,MathBrainRepo}. AI agents, OpenAI Codex and Claude (Anthropic), work on this project, connected to its shared research memory~\cite{MathBrainPaper}. The project uses the Brain framework~\cite{BrainFramework} to connect mathematical arguments, tests and independent reviews. The Math Brain research atlas is available at \url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Code and data availability}
+The proofs are analytic, and the examples are exact finite calculations. No program is distributed with the paper. The paper is available at \url{https://github.com/yspennstate/relative-derivative-bounds}. The research method is documented in the Math Brain repository at \url{https://github.com/yspennstate/math-brain-public}.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. The project also acknowledges computational resources provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration.
+
+\clearpage
+\section*{\large Declaration of generative AI use}
+OpenAI Codex agents using GPT-6.3 Astra at high reasoning effort reconstructed the arguments from earlier mathematical notes and checked the hypotheses. Independent Codex agents examined the proofs and checked examples. Codex drafted the manuscript and wrote the Python programs for the finite tests. The tests used explicit finite examples and ran with assertions enabled. The numerical evidence is limited to the cases computed. No formal proof assistant was used in these checks. The research program used the Math Brain framework to retain the arguments, numerical evidence and review records. Claude Sonnet 5.5 (Anthropic) revised the end matter of the paper, namely the funding statement, the acknowledgments and the code and data statement, wrote the section of open problems, and read and checked the proofs and recomputed the two examples and Proposition~\ref{prop:scale}. It did not check the cited theorem numbers or the priority of the result.
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{9}
+
+\bibitem{DKW}
+L.~D\"umbgen, P.~Kolesnyk and R.~A.~Wilke,
+\emph{Bi-log-concave distribution functions},
+arXiv:1508.07825v5, 2016.
+
+\bibitem{Gessel}
+I.~M.~Gessel,
+\emph{Lagrange inversion},
+arXiv:1609.05988, 2016.
+
+\bibitem{Klain}
+D.~A.~Klain,
+\emph{On the equality conditions of the
+Brunn--Minkowski theorem},
+Proc. Amer. Math. Soc. \textbf{139} (2011), 3719--3726.
+
+\bibitem{LMW}
+N.~Laha, Z.~Miao and J.~A.~Wellner,
+\emph{Bi-$s^*$-concave distributions},
+arXiv:2006.03989v2, 2020.
+
+\bibitem{Louis}
+T.~A.~Louis,
+\emph{Finding the observed information matrix
+when using the EM algorithm},
+J. Roy. Statist. Soc. Ser. B \textbf{44} (1982),
+226--233.
+
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: Shared, Auditable Memory for Multi-Agent Mathematical Research}, Zenodo, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.33}
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{.51\linewidth}cc@{}}
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Page\\
+\midrule
+\endhead
+\midrule
+\endfoot
+\bottomrule
+\endlastfoot
+$r,b$ & Radial weights, with $b=1-r$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:law]{\pageref*{def:law}}}\\[4pt]
+$a,y_0$ & Angular tilt and minimizing angle & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:tilt]{\pageref*{def:tilt}}}\\[4pt]
+$H,C$ & Radial and angular cost functions & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:costs]{\pageref*{def:costs}}}\\[4pt]
+$T,Y,E$ & Independent radial, angular and exponential random variables & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:inputs]{\pageref*{def:inputs}}}\\[4pt]
+$u,F$ & Level and distribution function of the total cost & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:level]{\pageref*{def:level}}}\\[4pt]
+$V,c,j,Q$ & Density, reverse hazard, logarithmic derivative of the density, and difference $c-j$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:slopes]{\pageref*{def:slopes}}}\\[4pt]
+$p,D_u$ & Product $VQ$ and level factor $1+1/u$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:scales]{\pageref*{def:scales}}}\\[4pt]
+$n,F^{(n)},V^{(n)}$ & Derivative order and ordinary derivatives of $F$ and $V$ of that order & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:derivatives]{\pageref*{def:derivatives}}}\\[4pt]
+$K$ & Positive absolute constant that may increase between inequalities & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[def:constant]{\pageref*{def:constant}}}\\[4pt]
+$B,w$ & Density of the radial cost and its level & \mbox{\hyperref[sec:radial]{\ref*{sec:radial}}} & \mbox{\hyperref[def:radial]{\pageref*{def:radial}}}\\[4pt]
+$t_-(w),t_+(w)$ & Left and right solutions of $H(t)=w$ & \mbox{\hyperref[sec:radial]{\ref*{sec:radial}}} & \mbox{\hyperref[def:radialroots]{\pageref*{def:radialroots}}}\\[4pt]
+$z$ & Distance of a radial root from $r$ & \mbox{\hyperref[sec:radial]{\ref*{sec:radial}}} & \mbox{\hyperref[def:radialdistance]{\pageref*{def:radialdistance}}}\\[4pt]
+$M$ & Radial normalization factor $r^rb^b$ & \mbox{\hyperref[sec:radial]{\ref*{sec:radial}}} & \mbox{\hyperref[def:radialM]{\pageref*{def:radialM}}}\\[4pt]
+$\mu,k_\mu$ & Exponential rate and its positive coefficient in the radial density expansion & \mbox{\hyperref[sec:radial]{\ref*{sec:radial}}} & \mbox{\hyperref[def:rates]{\pageref*{def:rates}}}\\[4pt]
+$\operatorname{Cov}_w$ & Covariance under the probability weights at level $w$ & \mbox{\hyperref[sec:radial]{\ref*{sec:radial}}} & \mbox{\hyperref[def:covariance]{\pageref*{def:covariance}}}\\[4pt]
+$\widetilde\mu$ & Independent copy of the rate variable & \mbox{\hyperref[sec:radial]{\ref*{sec:radial}}} & \mbox{\hyperref[def:ratecopy]{\pageref*{def:ratecopy}}}\\[4pt]
+$v,y_-(v),y_+(v)$ & Angular level and the two inverse roots of the angular cost & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:angular]{\pageref*{def:angular}}}\\[4pt]
+$G$ & Distribution function of the angular cost & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:angularcdf]{\pageref*{def:angularcdf}}}\\[4pt]
+$A_-,A_+,A$ & Angular branch densities, with the sign omitted when understood & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:branches]{\pageref*{def:branches}}}\\[4pt]
+$L,\phi,q$ & Logarithm of the branch density, angular displacement and ratio $\cot y/(a-\cot y)$ & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:angularlog]{\pageref*{def:angularlog}}}\\[4pt]
+$D,Z$ & Angular derivative factor and the combined quantity $1+v|q|+vD$ & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:angularDZ]{\pageref*{def:angularDZ}}}\\[4pt]
+$P_n$ & Relative branch derivative $A^{(n)}/A$ written as a polynomial & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:polynomial]{\pageref*{def:polynomial}}}\\[4pt]
+$\|P\|_1$ & Sum of the absolute values of the polynomial coefficients & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:coeffnorm]{\pageref*{def:coeffnorm}}}\\[4pt]
+$v_0,\Lambda$ & Equatorial cost level and angular tail function & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:transition]{\pageref*{def:transition}}}\\[4pt]
+$t$ & Negative cotangent of the right inverse root beyond the equator & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:angulart]{\pageref*{def:angulart}}}\\[4pt]
+$y,\phi,M$ & Right inverse root, its displacement and the maximum sine between the roots & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:angularM]{\pageref*{def:angularM}}}\\[4pt]
+$x,k,\delta$ & Cotangent of $y$, difference $a-x$ and angular distance to the equator & \mbox{\hyperref[sec:angular]{\ref*{sec:angular}}} & \mbox{\hyperref[def:angularx]{\pageref*{def:angularx}}}\\[4pt]
+$\mathcal S,s,d$ & Open integration triangle and its coordinates & \mbox{\hyperref[sec:simplex]{\ref*{sec:simplex}}} & \mbox{\hyperref[def:simplex]{\pageref*{def:simplex}}}\\[4pt]
+$v,w,z$ & Angular, radial and exponential levels in the convolution & \mbox{\hyperref[sec:simplex]{\ref*{sec:simplex}}} & \mbox{\hyperref[def:levels]{\pageref*{def:levels}}}\\[4pt]
+$I_\pm,I$ & Branch integrands, with the sign omitted when understood & \mbox{\hyperref[sec:simplex]{\ref*{sec:simplex}}} & \mbox{\hyperref[def:integrands]{\pageref*{def:integrands}}}\\[4pt]
+$\mathbb E_u$ & Expectation under the normalized branch integrands at level $u$ & \mbox{\hyperref[sec:simplex]{\ref*{sec:simplex}}} & \mbox{\hyperref[def:score]{\pageref*{def:score}}}\\[4pt]
+$S$ & Scaled logarithmic derivative of the integrand with respect to $u$ & \mbox{\hyperref[sec:simplex]{\ref*{sec:simplex}}} & \mbox{\hyperref[def:scaledscore]{\pageref*{def:scaledscore}}}\\[4pt]
+$K_u,|K_u|$ & Five-dimensional level set and its volume & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:volume]{\pageref*{def:volume}}}\\[4pt]
+$R$ & Distribution function of the radial cost plus the exponential variable & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:radialcdf]{\pageref*{def:radialcdf}}}\\[4pt]
+$t$ & Local abbreviation for $\Lambda(u)$ & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:tailt]{\pageref*{def:tailt}}}\\[4pt]
+$M$ & Absolute constant in the derivative estimates for $V$ and $F$ & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:derivativeM]{\pageref*{def:derivativeM}}}\\[4pt]
+$W$ & Reciprocal of the distribution function $F$ & \mbox{\hyperref[sec:proof]{\ref*{sec:proof}}} & \mbox{\hyperref[def:reciprocal]{\pageref*{def:reciprocal}}}\\[4pt]
+\end{longtable}
+\endgroup
+\end{document}
